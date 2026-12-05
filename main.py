@@ -648,146 +648,102 @@ def lead_art(cv, x0, y0, x1, y1):
 
 # ---------------------------------------------------------------- page
 
-def kicker(cv, x, y, s, color, size=19):
-    cv.rect(x, y - size * 0.82, x + 9, y - size * 0.82 + size * 0.95, color)
-    draw_text(cv, x + 18, y, s, size, color, BOLD, tracking=1.1)
+def kicker(cv, x, y, s, color, size=26):
+    cv.rect(x, y - size * 0.82, x + 11, y - size * 0.82 + size * 0.95, color)
+    draw_text(cv, x + 26, y, s, size, color, BOLD, tracking=1.4)
 
 
 def card(cv, x, y, w, h, accent, kick, headline, sub, icon):
-    cv.rrect(x, y, x + w, y + h, 10, INK)
-    cv.rrect(x + 3, y + 3, x + w - 3, y + h - 3, 8, WHITE)
+    cv.rrect(x, y, x + w, y + h, 12, INK)
+    cv.rrect(x + 4, y + 4, x + w - 4, y + h - 4, 9, WHITE)
     # coloured tab with the kicker
-    cv.rrect(x + 3, y + 3, x + w - 3, y + 29, 8, accent)
-    cv.rect(x + 3, y + 18, x + w - 3, y + 29, accent)
-    draw_text(cv, x + 16, y + 22, kick, 16.5, WHITE, BOLD, tracking=1.2)
+    cv.rrect(x + 4, y + 4, x + w - 4, y + 38, 9, accent)
+    cv.rect(x + 4, y + 24, x + w - 4, y + 38, accent)
+    draw_text(cv, x + 18, y + 30, kick, 22, WHITE, BOLD, tracking=1.6)
     # icon disc
-    icx, icy, ir = x + 52, y + 29 + (h - 29) / 2, 31
+    icx, icy, ir = x + 52, y + 38 + (h - 38) / 2, 34
     cv.circle(icx, icy, ir, accent)
     icon(cv, icx, icy, ir, accent)
     tx = x + 100
     tw = w - 100 - 16
-    hy = y + 56
-    nlines = 0
-    for ln in wrap(headline, 24, tw, 0.2):
-        draw_text(cv, tx, hy, ln, 24, INK, BOLD, tracking=0.2)
-        hy += 27
-        nlines += 1
-    sy = y + 56 + 27 * (nlines - 1) + 23
-    for ln in wrap(sub, 17.5, tw):
-        draw_text(cv, tx, sy, ln, 17.5, (52, 52, 62), SEMI)
-        sy += 20.5
+    draw_text(cv, tx, y + 78, headline, 32, INK, 1.28, tracking=0.2)
+    sy = y + 106
+    for ln in wrap(sub, 25, tw)[:2]:
+        draw_text(cv, tx, sy, ln, 25, (40, 40, 52), SEMI)
+        sy += 27
 
 
 def build():
     cv = Canvas(W, H, PAPER)
-    M = 34
+    M = 28
     CW = W - 2 * M
 
-    # ---- masthead
-    draw_text(cv, M, 34, 'THE DAY IN ONE PAGE', 15, GREY, SEMI, tracking=1.6)
-    draw_text(cv, W - M, 34, 'WORLD NEWS', 15, GREY, SEMI, tracking=1.6, align='right')
-    cv.rect(M, 44, W - M, 46, INK)
-    icon_globe(cv, 66, 88, 29, NAVY)
-    draw_text(cv, W / 2, 118, 'THE WORLD TODAY', 68, NAVY, BOLD, tracking=0.8, align='center')
-    # calendar block
-    cx0, cy0 = W - M - 62, 50
-    cv.rrect(cx0, cy0, cx0 + 62, cy0 + 72, 6, INK)
-    cv.rrect(cx0 + 2.5, cy0 + 2.5, cx0 + 59.5, cy0 + 69.5, 5, WHITE)
-    cv.rrect(cx0 + 2.5, cy0 + 2.5, cx0 + 59.5, cy0 + 18, 5, RED)
-    cv.rect(cx0 + 2.5, cy0 + 12, cx0 + 59.5, cy0 + 18, RED)
-    draw_text(cv, cx0 + 31, cy0 + 50, '4', 32, INK, BOLD, align='center')
-    draw_text(cv, cx0 + 31, cy0 + 64, 'DEC 2026', 10, GREY, SEMI, tracking=0.6, align='center')
-    # date band
-    cv.rect(M, 130, W - M, 133, RED)
-    cv.rect(M, 136, W - M, 188, INK)
-    draw_text(cv, W / 2, 176, 'FRIDAY 4 DECEMBER 2026', 39, WHITE, BOLD, tracking=2.2, align='center')
-    cv.rect(M, 191, W - M, 194, RED)
+    # ---- masthead: huge, unmissable
+    cv.rect(M, 16, W - M, 21, INK)
+    icon_globe(cv, 72, 78, 34, NAVY)
+    draw_text(cv, W / 2 + 30, 106, 'THE WORLD TODAY', 84, NAVY, 1.15,
+              tracking=0.6, align='center')
+    cv.rect(M, 120, W - M, 125, INK)
+
+    # ---- date band: the day, big and red
+    cv.rect(M, 132, W - M, 200, RED)
+    draw_text(cv, W / 2, 184, 'FRIDAY 4 DECEMBER 2026', 50, WHITE, 1.3,
+              tracking=2.0, align='center')
 
     # ---- lead story: Venezuela
-    kicker(cv, M, 216, 'VENEZUELA \u2014 SOUTH AMERICA', RED, 19)
-    draw_text(cv, M, 300, 'GONZ\u00c1LEZ COMES HOME', 60, INK, BOLD, tracking=0.4)
-    sub = ('Exiled opposition leader Edmundo Gonz\u00e1lez returns to Venezuela '
-           'after Maduro\u2019s removal.')
-    sy = 332
-    for ln in wrap(sub, 21, 496):
-        draw_text(cv, M, sy, ln, 21, (52, 52, 62), SEMI)
-        sy += 26.5
-    draw_text(cv, M, sy + 24, '\u201cELECTIONS NOW\u201d', 32, RED, BOLD, tracking=0.5)
-    sy += 56
-    for ln in wrap('Crowds chant as Mar\u00eda Corina Machado greets him.', 21, 496):
-        draw_text(cv, M, sy, ln, 21, (52, 52, 62), SEMI)
-        sy += 26.5
-    lead_art(cv, 560, 306, W - M, 452)
-    draw_text(cv, 560, 472, 'VENEZUELA \u2014 crowds chant \u2018elections now\u2019',
-              15.5, GREY, SEMI, tracking=0.4)
+    kicker(cv, M, 224, 'VENEZUELA \u2014 SOUTH AMERICA', RED, 25)
+    draw_text(cv, M, 340, 'GONZ\u00c1LEZ', 76, INK, 1.15, tracking=0.2)
+    draw_text(cv, M, 422, 'COMES HOME', 76, INK, 1.15, tracking=0.2)
+    lead_art(cv, 628, 216, W - M, 396)
+    sub = ('Exiled leader Edmundo Gonz\u00e1lez '
+           'returns after Maduro\u2019s removal.')
+    sy = 466
+    for ln in wrap(sub, 30, 560):
+        draw_text(cv, M, sy, ln, 30, (40, 40, 52), SEMI)
+        sy += 36
+    draw_text(cv, 648, 432, 'CROWDS CHANT', 30, RED, 1.3, tracking=0.6)
+    draw_text(cv, 648, 474, '\u201cELECTIONS NOW\u201d', 36, RED, 1.3, tracking=0.3)
 
-    cv.rect(M, 484, W - M, 487, INK)
+    cv.rect(M, 518, W - M, 522, INK)
 
-    # ---- story grid, 2 x 3
-    gy = 494
-    gw = (CW - 18) / 2
-    gh = 128
-    gap = 10
+    # ---- story grid, 2 x 3, big type
+    gy = 530
+    gw = (CW - 16) / 2
+    gh = 144
+    gap = 8
     cards = [
-        (GREEN, 'TECH \u2014 UNITED STATES', 'CHIP CHIEF GRILLED',
-         'Nvidia\u2019s Jensen Huang faces the US Senate over AI chips '
-         'smuggled to China. He acknowledged improper smuggling.',
+        (GREEN, 'TECH \u2014 UNITED STATES', 'CHIP CEO GRILLED',
+         'Huang faces Senate over chips smuggled to China.',
          lambda c, a, b, r, bg: icon_chip_bg(c, a, b, r, bg)),
         (TEAL, 'GAZA \u2014 MIDDLE EAST', 'TROOPS IN 60 DAYS',
-         '~500 international stabilization troops to deploy to Gaza '
-         'within about 60 days.',
+         '~500 international troops to deploy to Gaza.',
          icon_dove),
-        (BLUE, 'UKRAINE WAR \u2014 EUROPE', 'BERLIN SUMMONS MOSCOW',
-         'Drone strike hit Germany\u2019s Kyiv embassy; Berlin pledges '
-         'more IRIS-T air defence.',
+        (BLUE, 'UKRAINE WAR \u2014 EUROPE', 'BERLIN SUMMONS',
+         'Russian envoy summoned after Kyiv embassy strike.',
          icon_shield),
-        (ORANGE, 'CLIMATE \u2014 EUROPE', '\u20ac112BN WEATHER BILL',
-         'EU extreme summer weather damage \u2014 double last year\u2019s. '
-         'WMO: supersized El Ni\u00f1o to persist into 2027.',
+        (ORANGE, 'CLIMATE \u2014 EUROPE', '\u20ac112BN DAMAGE',
+         'EU summer weather bill doubles; El Ni\u00f1o to 2027.',
          icon_sun_thermo),
         (SLATE, 'OIL \u2014 MARKETS', 'OIL SLIDES ~$2',
-         'Brent $92.94 (-2.5%), WTI $84.36 (-3%) as oversupply weighs '
-         'on prices.',
+         'Brent $92.94, WTI $84.36 on oversupply.',
          icon_barrel),
         (PURPLE, 'SCIENCE \u2014 SPACE', 'NEW WORLDS FOUND',
-         'Gaia unveils thousands of exoplanet candidates and 23 dormant '
-         'black holes.',
+         'Gaia: thousands of planets, 23 black holes.',
          icon_planet),
     ]
     for i, (accent, kick, head, sub, icon) in enumerate(cards):
-        cx = M + (i % 2) * (gw + 18)
+        cx = M + (i % 2) * (gw + 16)
         cy = gy + (i // 2) * (gh + gap)
         card(cv, cx, cy, gw, gh, accent, kick, head, sub, icon)
 
-    # ---- also-today strip
-    sy0 = gy + 3 * gh + 2 * gap + 12
-    sh = 66
-    cv.rrect(M, sy0, W - M, sy0 + sh, 10, STRIP_BG)
-    cv.rrect(M, sy0, M + 118, sy0 + sh, 10, RED)
-    cv.rect(M + 100, sy0, M + 118, sy0 + sh, RED)
-    draw_text(cv, M + 59, sy0 + 28, 'ALSO', 21, WHITE, BOLD, tracking=1.0, align='center')
-    draw_text(cv, M + 59, sy0 + 52, 'TODAY', 21, WHITE, BOLD, tracking=1.0, align='center')
-    items = [
-        ('CRYPTO', 'Bitcoin\u2019s sharpest daily sell-off in 4 years; year low', icon_chart),
-        ('HONG KONG', 'Abby Choi murder: ex-husband, in-laws guilty', icon_scales),
-        ('SPORT', 'Tiger Woods returns at the Hero World Challenge', icon_golf),
-    ]
-    iw = (CW - 118 - 24) / 3
-    for i, (label, txt, icon) in enumerate(items):
-        ix = M + 118 + 16 + i * iw
-        icon(cv, ix + 19, sy0 + sh / 2, 19)
-        tx = ix + 44
-        draw_text(cv, tx, sy0 + 22, label, 15, STRIP_GOLD, BOLD, tracking=1.2)
-        ty = sy0 + 41
-        for ln in wrap(txt, 16, iw - 50):
-            draw_text(cv, tx, ty, ln, 16, STRIP_TXT, SEMI)
-            ty += 18.5
-
-    # ---- footer
-    fy = sy0 + sh + 10
-    cv.rect(M, fy, W - M, fy + 2, INK)
-    draw_text(cv, W / 2, fy + 22, 'FRIDAY 4 DECEMBER 2026 \u2022 THE DAY IN ONE PAGE',
-              15, GREY, SEMI, tracking=1.4, align='center')
+    # ---- also-today ticker
+    sy0 = gy + 3 * gh + 2 * gap + 8
+    sh = 40
+    cv.rrect(M, sy0, W - M, sy0 + sh, 8, STRIP_BG)
+    ticker = ('ALSO: Bitcoin sell-off  \u2022  Hong Kong verdict  '
+              '\u2022  Tiger Woods returns')
+    draw_text(cv, W / 2, sy0 + 29, ticker, 22, STRIP_TXT, SEMI,
+              tracking=0.3, align='center')
     return cv
 
 
